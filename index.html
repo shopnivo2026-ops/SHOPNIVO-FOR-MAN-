@@ -940,7 +940,7 @@ header .lang-globe .lang-divider{height:13px;width:1px;background:#e5e5e5}
 </div><p data-i18n="copyright">جميع الحقوق محفوظة © SHOPNIVO 2026</p></div></footer>
 
 <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle"><div class="modal-box success-modal-box"><button class="close" data-close aria-label="إغلاق">×</button><div class="success-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg></div><h2 id="successTitle" data-i18n="successTitle">شكراً لثقتكم بـ SHOPNIVO!</h2><p id="successNotice" class="success-notice" data-i18n="successNotice">تم إرسال طلبكم بنجاح. سيتواصل معكم فريق العمل هاتفياً لتأكيد طلبكم وإبلاغكم بموعد التوصيل.</p><p id="successDetails" class="success-details"></p><div class="modal-actions"><button id="modalTrack" data-i18n="track">تتبع الطلب</button><button type="button" id="newOrderBtn" class="light" data-i18n="newOrder">طلب جديد</button></div></div></div>
-<div class="modal" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackModalTitle"><div class="modal-box track-modal-box"><button class="close" data-close aria-label="إغلاق">×</button><div class="track-modal-heading"><span class="track-modal-symbol" aria-hidden="true">↗</span><div><h2 id="trackModalTitle" data-i18n="trackTitle">تتبع الطلب</h2><p id="trackDetails" data-i18n="trackIntro">أدخل رقم الطلب لتتبع حالة الشحن.</p></div></div><label class="track-input-label" for="trackInput" data-i18n="trackNumberLabel">رقم الطلب</label><div class="track-search-row"><input id="trackInput" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SN- متبوعاً برمز الطلب الكامل" aria-describedby="trackHelp"><button id="doTrack" type="button" data-i18n="searchTrack">استعلام</button></div><small class="track-help" id="trackHelp" data-i18n="trackHelp">أدخل الرقم كما يظهر في رسالة تأكيد الطلب، مثال: SN-1002.</small><div id="registeredOrders" class="registered-orders" hidden></div><div id="trackResult" aria-live="polite" aria-atomic="true"></div></div></div>
+<div class="modal" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackModalTitle"><div class="modal-box track-modal-box"><button class="close" data-close aria-label="إغلاق">×</button><div class="track-modal-heading"><span class="track-modal-symbol" aria-hidden="true">↗</span><div><h2 id="trackModalTitle" data-i18n="trackTitle">تتبع الطلب</h2><p id="trackDetails" data-i18n="trackIntro">أدخل رقم الطلب لتتبع حالة الشحن.</p></div></div><label class="track-input-label" for="trackInput" data-i18n="trackNumberLabel">رقم الطلب</label><div class="track-search-row"><input id="trackInput" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SN-XXXXXXXXXXXX" aria-describedby="trackHelp"><button id="doTrack" type="button" data-i18n="searchTrack">استعلام</button></div><small class="track-help" id="trackHelp" data-i18n="trackHelp">أدخل رقم الطلب المختصر، مثال: SN-F8C9B10E42A5.</small><div id="registeredOrders" class="registered-orders" hidden></div><div id="trackResult" aria-live="polite" aria-atomic="true"></div></div></div>
 <div class="modal" id="settingsModal" role="dialog" aria-modal="true"><div class="modal-box"><button class="close" data-close>×</button><h2 data-i18n="settingsTitle">إعدادات المتجر</h2><p data-i18n="settingsText">يتم إرسال الطلبات مباشرة إلى قاعدة بيانات SHOPNIVO الآمنة، ويمكن لفريق الإدارة متابعتها وتحديث حالتها.</p><p data-i18n="shippingInfo">رسوم التوصيل التقديرية: 30 درهماً (مجانية مع العرض الثالث).</p><div class="modal-actions"><button class="light" data-close data-i18n="close">إغلاق</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
@@ -1873,3 +1873,65 @@ button:disabled{opacity:.55;cursor:not-allowed;}
 
 </body>
 </html>
+
+<style id="shopnivo-tracking-form-harmony-v2">
+/* Tracking interface aligned with the order form: clean monochrome surfaces, consistent fields and spacing. */
+#trackModal{padding:16px!important;align-items:center!important}
+#trackModal .track-modal-box{
+ width:min(480px,100%)!important;max-height:min(90dvh,820px)!important;
+ padding:22px 20px 18px!important;border:1px solid #e8e8e8!important;
+ border-radius:16px!important;background:#fff!important;
+ box-shadow:0 14px 42px #00000014!important;overflow-y:auto!important;
+}
+#trackModal .track-modal-heading{
+ gap:12px!important;padding:0 38px 14px 0!important;
+ border-bottom:1px solid #ededed!important;margin-bottom:16px!important;
+}
+#trackModal .track-modal-heading h2{font-size:17px!important;font-weight:900!important;color:#111!important}
+#trackModal .track-modal-heading p{font-size:11px!important;color:#777!important;line-height:1.7!important}
+#trackModal .track-modal-symbol{
+ width:40px!important;height:40px!important;flex-basis:40px!important;
+ border:1px solid #ededed!important;border-radius:11px!important;
+ background:#f8f8f8!important;color:#111!important;font-size:21px!important;
+}
+#trackModal .track-input-label{font-size:11px!important;font-weight:800!important;margin:0 0 7px!important;color:#222!important}
+#trackModal .track-search-row{gap:8px!important}
+#trackModal #trackInput{
+ height:44px!important;border:1px solid #dedede!important;border-radius:9px!important;
+ background:#fff!important;font:700 13px Arial,sans-serif!important;
+ padding:0 12px!important;letter-spacing:.45px!important;
+}
+#trackModal #trackInput:focus{border-color:#111!important;box-shadow:0 0 0 3px #1111110d!important}
+#trackModal #doTrack{
+ min-width:96px!important;min-height:44px!important;border-radius:9px!important;
+ background:#111!important;color:#fff!important;font-size:11px!important;font-weight:800!important;
+}
+#trackModal .track-help{font-size:10px!important;color:#888!important;margin-top:7px!important}
+#trackModal #trackResult{margin-top:14px!important}
+#trackModal #trackResult:not(:empty){
+ padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+}
+#trackModal .track-card{
+ padding:14px!important;border:1px solid #e8e8e8!important;border-radius:12px!important;
+ background:#fff!important;
+}
+#trackModal .track-meta{background:#f8f8f8!important;border:1px solid #eeeeee!important;color:#444!important}
+#trackModal .track-current{background:#f8f8f8!important;border:1px solid #ededed!important;color:#222!important}
+#trackModal .track-empty{border-radius:10px!important;font-size:11px!important}
+#trackModal .close{width:30px!important;height:30px!important;border:1px solid #e8e8e8!important;border-radius:8px!important;background:#fafafa!important}
+@media(max-width:720px){
+ #trackModal{padding:10px!important}
+ #trackModal .track-modal-box{width:min(440px,100%)!important;max-height:88dvh!important;padding:17px 14px 14px!important;border-radius:14px!important}
+ #trackModal .track-modal-heading{gap:9px!important;padding:0 32px 11px 0!important;margin-bottom:12px!important}
+ #trackModal .track-modal-heading h2{font-size:15px!important}
+ #trackModal .track-modal-symbol{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:18px!important}
+ #trackModal #trackInput{height:41px!important;font-size:12px!important}
+ #trackModal #doTrack{min-width:82px!important;min-height:41px!important;font-size:10px!important;padding:0 10px!important}
+ #trackModal .track-card{padding:11px!important}
+}
+@media(max-width:360px){
+ #trackModal .track-search-row{gap:6px!important}
+ #trackModal #doTrack{min-width:72px!important;padding:0 7px!important}
+ #trackModal #trackInput{padding:0 8px!important;font-size:11px!important}
+}
+</style>
