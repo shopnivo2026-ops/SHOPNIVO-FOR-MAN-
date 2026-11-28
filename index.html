@@ -1682,18 +1682,53 @@ button:disabled{opacity:.55;cursor:not-allowed;}
   }
 }
 </style>
-<script id="shopnivo-offer-native-select-sync-v3">
-(()=> {
+<style id="shopnivo-stable-offer-dropdown-css">
+#orderForm .offer-select-field .input-wrap{position:relative!important;display:block!important;overflow:visible!important;z-index:40!important}
+#orderForm #snOfferPicker{display:block!important;position:relative!important;width:100%!important;z-index:41!important}
+#orderForm #snOfferPickerTrigger{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:42px!important;height:42px!important;padding:0 12px!important;box-sizing:border-box!important;border:1px solid #d8d8d8!important;border-radius:9px!important;background:#fff!important;color:#111!important;font:600 12px/1.4 inherit!important;text-align:right!important;cursor:pointer!important}
+#orderForm #snOfferPickerMenu{display:none!important;position:absolute!important;top:calc(100% + 4px)!important;right:0!important;left:0!important;width:100%!important;max-height:220px!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;padding:5px!important;margin:0!important;box-sizing:border-box!important;border:1px solid #dedede!important;border-radius:9px!important;background:#fff!important;box-shadow:0 8px 24px #0003!important;z-index:9999!important}
+#orderForm #snOfferPicker.open #snOfferPickerMenu{display:block!important}
+#orderForm #snOfferPickerMenu button{display:block!important;width:100%!important;min-height:38px!important;height:auto!important;padding:8px 10px!important;margin:0 0 3px!important;border:0!important;border-radius:6px!important;background:#fff!important;color:#111!important;font:600 12px/1.5 inherit!important;text-align:right!important;white-space:normal!important;cursor:pointer!important}
+#orderForm #snOfferPickerMenu button[aria-selected="true"]{background:#f0f0f0!important;font-weight:800!important}
+#orderForm #offerSelect.sn-offer-source{position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;max-height:1px!important;padding:0!important;margin:0!important;opacity:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;pointer-events:none!important;border:0!important}
+@media(max-width:720px){#orderForm #snOfferPickerTrigger{height:40px!important;min-height:40px!important;font-size:11px!important}#orderForm #snOfferPickerMenu button{font-size:11px!important;min-height:36px!important}}
+</style>
+<script id="shopnivo-stable-offer-dropdown-js">
+(()=>{
  const select=document.getElementById('offerSelect');
  if(!select)return;
- // The native select is the visible control; remove the decorative custom picker
- // so Android/iOS always open the actual current options.
- const picker=document.getElementById('offerPicker');
- if(picker)picker.remove();
- select.classList.remove('offer-native-select');
- select.addEventListener('change',()=>{
-   if(typeof updateOfferPicker==='function')updateOfferPicker();
- });
+ const parent=select.parentElement;
+ if(!parent)return;
+ const old=document.getElementById('offerPicker');if(old)old.remove();
+ let picker=document.getElementById('snOfferPicker');
+ if(!picker){
+  picker=document.createElement('div');picker.id='snOfferPicker';
+  const trigger=document.createElement('button');trigger.type='button';trigger.id='snOfferPickerTrigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+  const label=document.createElement('span');label.id='snOfferPickerValue';label.textContent=select.selectedOptions[0]?.textContent||'اختر العرض المناسب';
+  const arrow=document.createElement('span');arrow.textContent='▾';arrow.setAttribute('aria-hidden','true');
+  trigger.append(label,arrow);
+  const menu=document.createElement('div');menu.id='snOfferPickerMenu';menu.setAttribute('role','listbox');
+  picker.append(trigger,menu);parent.insertBefore(picker,select);
+  trigger.addEventListener('click',()=>{const open=!picker.classList.contains('open');picker.classList.toggle('open',open);trigger.setAttribute('aria-expanded',String(open));});
+  document.addEventListener('click',e=>{if(!picker.contains(e.target)){picker.classList.remove('open');trigger.setAttribute('aria-expanded','false')}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.classList.remove('open');trigger.setAttribute('aria-expanded','false')}});
+ }
+ select.classList.add('sn-offer-source');
+ const refresh=()=>{
+  const menu=document.getElementById('snOfferPickerMenu');const label=document.getElementById('snOfferPickerValue');
+  if(!menu||!label)return;
+  const selected=select.options[select.selectedIndex];label.textContent=selected?.textContent||'اختر العرض المناسب';
+  menu.replaceChildren();
+  [...select.options].forEach(opt=>{
+   if(opt.value==='')return;
+   const button=document.createElement('button');button.type='button';button.textContent=opt.textContent;button.setAttribute('role','option');button.setAttribute('aria-selected',String(opt.value===select.value));
+   button.addEventListener('click',()=>{select.value=opt.value;select.dispatchEvent(new Event('change',{bubbles:true}));refresh();picker.classList.remove('open');document.getElementById('snOfferPickerTrigger')?.setAttribute('aria-expanded','false')});
+   menu.appendChild(button);
+  });
+ };
+ select.addEventListener('change',refresh);
+ new MutationObserver(refresh).observe(select,{childList:true,subtree:true,characterData:true});
+ refresh();
 })();
 </script>
 
@@ -1785,18 +1820,7 @@ button:disabled{opacity:.55;cursor:not-allowed;}
   #orderForm #offerPickerMenu .city-picker-option{min-height:32px!important;font-size:10px!important;padding:6px 9px!important}
 }
 </style>
-<script id="shopnivo-rebuild-below-field-offer-picker-2026-11-28">
-(()=> {
-  const init=()=>{
-    const select=document.getElementById('offerSelect');
-    if(!select)return;
-    if(typeof rebuildStoreOfferPicker==='function')rebuildStoreOfferPicker();
-    else if(typeof buildOfferPicker==='function')buildOfferPicker();
-    if(typeof updateOfferPicker==='function')updateOfferPicker();
-  };
-  init();
-})();
-</script>
+<!-- The stable offer dropdown is initialized above and refreshes when Supabase offers load. -->
 
 </body>
 </html>
