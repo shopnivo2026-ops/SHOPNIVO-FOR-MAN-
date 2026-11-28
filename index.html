@@ -837,37 +837,7 @@ header .lang-globe .lang-divider{height:13px;width:1px;background:#e5e5e5}
 
 
 
-<style id="shopnivo-notifications-layout-fix">
-header.container{position:relative}
-.brand{display:flex;align-items:center;gap:10px;direction:ltr;min-width:0}
-#snNotificationsBell{position:static!important;flex:0 0 38px!important;order:0!important;margin:0!important}
-.brand .brand-logo{order:1;max-width:100%}
-#snNotificationsPanel{
- position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
- width:100vw!important;height:100dvh!important;max-height:none!important;overflow-y:auto!important;
- z-index:20000!important;border:0!important;border-radius:0!important;box-shadow:none!important;
- padding:clamp(18px,4vw,42px)!important;background:#fff!important;color:#111!important;
- direction:inherit!important;display:flex;flex-direction:column;gap:16px;
-}
-#snNotificationsPanel[hidden]{display:none!important}
-#snNotificationsPanel .sn-notif-head{position:sticky;top:-1px;background:#fff;padding:8px 0 16px;z-index:2;align-items:center}
-#snNotificationsPanel .sn-notif-head strong{font-size:clamp(20px,3vw,28px)}
-#snNotificationsPanel .sn-notif-head small{font-size:12px}
-#snNotificationsClose{width:42px;height:42px;font-size:28px}
-#snNotificationsPanel .sn-notif-news{padding:20px;margin:0}
-#snNotificationsPanel .sn-notif-news strong{font-size:16px}
-#snNotificationsPanel .sn-notif-news p{font-size:13px}
-#snNotificationsPanel .sn-notif-section-title{font-size:15px}
-#snNotificationsPanel .sn-notif-items{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-#snNotificationsPanel .sn-notif-item{grid-template-columns:76px minmax(0,1fr) auto;padding:12px}
-#snNotificationsPanel .sn-notif-item img,#snNotificationsPanel .sn-notif-placeholder{width:76px;height:76px}
-#snNotificationsPanel .sn-notif-item strong{font-size:13px}
-#snNotificationsPanel .sn-notif-item small{font-size:12px}
-#snNotificationsPanel .sn-notif-item button{font-size:12px;padding:9px 13px}
-#snNotificationsShop{max-width:360px;min-height:46px;font-family:inherit;font-size:13px}
-@media(max-width:600px){
-}
-</style>
+
 </head>
 <body>
 <header class="container">
