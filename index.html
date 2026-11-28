@@ -833,6 +833,39 @@ header .lang-globe .lang-divider{height:13px;width:1px;background:#e5e5e5}
   header { height:52px !important; }
 }
 </style>
+
+<style id="shopnivo-notifications-style">
+#snNotificationsBell{position:relative!important;flex:0 0 38px}
+#snNotificationsBell #snNotificationsCount{position:absolute;top:-5px;right:-5px;min-width:15px;height:15px;padding:0 3px;border-radius:20px;background:#0a0a0a;color:#fff;border:1px solid #fff;font:800 9px/15px Arial,sans-serif;text-align:center}
+#snNotificationsBell[aria-expanded="true"]{background:#111!important;color:#fff!important;border-color:#111!important}
+#snNotificationsPanel{position:absolute;top:calc(100% + 10px);right:0;width:min(350px,calc(100vw - 24px));max-height:min(72vh,560px);overflow:auto;z-index:10020;background:#fff;color:#111;border:1px solid #e5e5e5;border-radius:15px;box-shadow:0 14px 40px #00000020;padding:14px;text-align:start;direction:inherit;white-space:normal}
+#snNotificationsPanel[hidden]{display:none!important}
+.sn-notif-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid #eee}
+.sn-notif-head strong{display:block;font-size:15px;font-weight:900}
+.sn-notif-head small{display:block;margin-top:3px;color:#777;font-size:10px}
+#snNotificationsClose{width:27px;height:27px;border:0;border-radius:8px;background:#f2f2f2;color:#111;font-size:20px;line-height:1;cursor:pointer}
+.sn-notif-news{margin:12px 0;padding:11px;border-radius:11px;background:#f6f6f6}
+.sn-notif-tag{display:inline-block;margin-bottom:6px;padding:3px 7px;border-radius:20px;background:#111;color:#fff;font-size:9px;font-weight:800}
+.sn-notif-news strong{display:block;font-size:12px;font-weight:900}
+.sn-notif-news p{margin:5px 0 0;color:#666;font-size:10px;line-height:1.7}
+.sn-notif-section-title{font-size:11px;font-weight:900;margin:12px 0 8px}
+.sn-notif-items{display:grid;gap:8px}
+.sn-notif-item{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px;border:1px solid #eee;border-radius:10px}
+.sn-notif-item img,.sn-notif-placeholder{width:58px;height:58px;border-radius:8px;object-fit:cover;background:#f1f1f1}
+.sn-notif-placeholder{display:grid;place-items:center;color:#777;font-size:20px}
+.sn-notif-item strong{display:block;font-size:11px;line-height:1.5;font-weight:900}
+.sn-notif-item small{display:block;margin-top:3px;color:#666;font-size:10px}
+.sn-notif-item button{border:0;border-radius:7px;padding:7px 9px;background:#111;color:#fff;font:700 10px inherit;white-space:nowrap;cursor:pointer}
+.sn-notif-empty{padding:14px 8px;text-align:center;color:#777;font-size:11px}
+#snNotificationsShop{width:100%;margin-top:11px;min-height:39px;border:0;border-radius:9px;background:#0a0a0a;color:#fff;font:800 11px inherit;cursor:pointer}
+@media(max-width:600px){
+ #snNotificationsBell{flex-basis:31px!important}
+ #snNotificationsPanel{position:fixed;top:65px;right:10px;width:calc(100vw - 20px);max-height:70vh;padding:12px}
+ .sn-notif-item{grid-template-columns:52px minmax(0,1fr) auto;gap:7px}
+ .sn-notif-item img,.sn-notif-placeholder{width:52px;height:52px}
+}
+</style>
+
 </head>
 <body>
 <header class="container">
@@ -843,6 +876,17 @@ header .lang-globe .lang-divider{height:13px;width:1px;background:#e5e5e5}
       <svg class="globe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
       <button id="arBtn" class="active" type="button" aria-label="العربية">عربي</button><span class="lang-divider" aria-hidden="true"></span><button id="frBtn" type="button" aria-label="Français">FR</button>
     </div>
+    <button class="icon-btn" type="button" id="snNotificationsBell" aria-label="الإشعارات" aria-expanded="false" aria-controls="snNotificationsPanel" title="آخر المستجدات والعروض">
+      <svg class="svg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+      <span id="snNotificationsCount" aria-hidden="true">!</span>
+    </button>
+    <section id="snNotificationsPanel" aria-label="آخر المستجدات" hidden>
+      <div class="sn-notif-head"><div><strong data-i18n="notifTitle">آخر المستجدات</strong><small data-i18n="notifIntro">المنتوجات والعروض المتاحة في SHOPNIVO</small></div><button type="button" id="snNotificationsClose" aria-label="إغلاق">×</button></div>
+      <div class="sn-notif-news"><span class="sn-notif-tag" data-i18n="notifNews">جديد المتجر</span><strong data-i18n="notifNewsTitle">ابقَ على اطلاع بكل جديد</strong><p data-i18n="notifNewsText">اكتشف هنا المنتوجات والعروض المتاحة حالياً. يتم تحديث القائمة عند تغيير عروض المتجر.</p></div>
+      <div class="sn-notif-section-title" data-i18n="notifOffers">المنتوجات والعروض الحالية</div>
+      <div id="snNotificationsItems" class="sn-notif-items"></div>
+      <button type="button" id="snNotificationsShop" data-i18n="notifShop">اكتشف العروض واطلب الآن</button>
+    </section>
 
   </div>
 </header>
@@ -936,8 +980,8 @@ const cities=[
 const prices=[199,349,449];let storeOffers=[{offer_index:0,name:'قطعة واحدة',price:199,image_url:null},{offer_index:1,name:'قطعتان',price:349,image_url:null},{offer_index:2,name:'3 قطع + توصيل مجاني',price:449,image_url:null}];let selected=-1,quantity=1,currentOrder=null,lang='ar';
 const $=id=>document.getElementById(id);
 const translations={
-ar:{showOffers:"اختيار المنتج وعرض الاختيارات",hideOffers:"إخفاء الاختيارات",eyebrow:"تجربة تسوق سهلة وآمنة",track:"تتبع الطلب",newOrder:"طلب جديد",title:"استمارة الطلب السريع عبر الهاتف",subtitle:"أدخل معلوماتك بدقة للتوصل بطلبيتك والدفع عند الاستلام",progress:"اكتمال الاستمارة",delivery:"معلومات التوصيل والمستلم",fullname:"الاسم الكامل",city:"المدينة",chooseCity:"اختر المدينة",address:"العنوان بالتفصيل",phone:"رقم الهاتف (واتساب / اتصال)",chooseOffer:"اختيار العرض",selectOfferPlaceholder:"اختر العرض المناسب",offerOption1:"قطعة واحدة — 199 درهم",offerOption2:"قطعتان — 349 درهم",offerOption3:"3 قطع + توصيل مجاني — 449 درهم",offer1:"قطعة واحدة (عرض تجريبي)",offer2:"قطعتين (العرض الأكثر طلباً)",offer3:"3 قطع + توصيل مجاني",popular:"الأكثر طلباً",free:"توصيل مجاني",select:"اختر العرض",quantity:"الكمية",payment:"ملخص الدفع عند الاستلام",subtotal:"المجموع الجزئي",shipping:"مصاريف التوصيل",total:"المبلغ الإجمالي (الدفع عند الاستلام)",cashNote:"تؤدي المبلغ نقداً للموزع بعد استلام ومعاينة طلبيتك",confirm:"تأكيد الطلب الآن",cash:"الدفع عند الاستلام",fast:"توصيل سريع",call:"تأكيد هاتفي",reviewsTitle:"آراء الزبائن",reviewsIntro:"شاركنا تجربتك مع SHOPNIVO، وسيظهر رأيك في هذه الصفحة على هذا الجهاز.",reviewName:"الاسم",reviewRating:"تقييمك",reviewTextLabel:"رأيك",reviewSubmit:"إضافة الرأي",reviewsPublished:"آراء الزبائن المنشورة",reviewEmpty:"لا توجد آراء بعد. كن أول من يشارك رأيه!",reviewThanks:"شكراً لك! تمت إضافة رأيك على هذا الجهاز.",aboutTitle:"من نحن — متجر SHOPNIVO",aboutText:"متجر SHOPNIVO علامة تجارية موجهة خصيصاً للرجل العصري، متخصصة في انتقاء وبيع ملابس الرجال ذات الجودة العالية وباقات النظافة الشخصية والعناية اليومية، مع خدمة طلب سريعة وتوصيل حتى باب المنزل مع الدفع عند الاستلام في جميع مدن المغرب.",about1Title:"ملابس الرجال",about1Text:"تشكيلات أنيقة بقصات مريحة وخامات مختارة بعناية للاستعمال اليومي والمناسبات.",about2Title:"باقات النظافة الشخصية",about2Text:"مستحضرات عناية يومية ومنتجات نظافة متكاملة تمنح الرجل انتعاشاً وثقة طوال اليوم.",about3Title:"التزامنا نحو عملائنا",about3Text:"شفافية في الأسعار، تأكيد هاتفي مباشر، وفحص دقيق لكل طلب قبل الشحن.",contact:"اتصل بنا",copyright:"جميع الحقوق محفوظة © SHOPNIVO 2026",successTitle:"شكراً لثقتكم بـ SHOPNIVO!",successNotice:"تم إرسال طلبكم بنجاح. سيتواصل معكم فريق العمل هاتفياً لتأكيد طلبكم وإبلاغكم بموعد التوصيل.",orderWhatsApp:"اطلب عبر واتساب",trackTitle:"تتبع الطلب",trackIntro:"أدخل رقم الطلب لتتبع حالة الشحن.",trackNumberLabel:"رقم الطلب",trackHelp:"أدخل الرقم كما يظهر في رسالة تأكيد الطلب، مثال: SN-1002.",searchTrack:"تتبع الآن",close:"إغلاق",settingsTitle:"إعدادات المتجر",settingsText:"يتم إرسال الطلبات مباشرة إلى قاعدة بيانات SHOPNIVO الآمنة، ويمكن لفريق الإدارة متابعتها وتحديث حالتها.",shippingInfo:"التوصيل مجاني لجميع المنتجات والعروض.",nameError:"يرجى إدخال الاسم الكامل.",cityError:"يرجى اختيار المدينة.",addressError:"يرجى إدخال العنوان بالتفصيل.",phoneError:"أدخل رقم مغربي صحيحاً من 10 أرقام يبدأ بـ 06 أو 07.",orderSaved:"تم حفظ طلبك على هذا الجهاز.",noOrder:"لم يتم العثور على طلب بهذا الرقم على هذا الجهاز.",lastOrder:"آخر طلب محفوظ:",orderNo:"رقم الطلب:",buyer:"الزبون:",orderTotal:"الإجمالي:",offer:"العرض:",qty:"الكمية:",cityLabel:"المدينة:",phoneLabel:"الهاتف:",freeShip:"مجاني",dh:"درهم",formError:"يرجى تصحيح المعلومات المطلوبة.",readyToSend:"جاهز للإرسال"},
-fr:{showOffers:"Choisir un produit et afficher les options",hideOffers:"Masquer les options",eyebrow:"Une expérience d’achat simple et sûre",track:"Suivre ma commande",newOrder:"Nouvelle commande",title:"Formulaire de commande rapide par téléphone",subtitle:"Saisissez vos coordonnées pour recevoir votre commande et payer à la livraison",progress:"Formulaire complété",delivery:"Informations de livraison et destinataire",fullname:"Nom complet",city:"Ville",chooseCity:"Choisir une ville",address:"Adresse détaillée",phone:"Téléphone (WhatsApp / appel)",chooseOffer:"Choisir une offre",selectOfferPlaceholder:"Choisissez l’offre souhaitée",offerOption1:"1 pièce — 199 DH",offerOption2:"2 pièces — 349 DH",offerOption3:"3 pièces + livraison gratuite — 449 DH",offer1:"1 pièce (offre découverte)",offer2:"2 pièces (la plus demandée)",offer3:"3 pièces + livraison gratuite",popular:"PLUS DEMANDÉE",free:"LIVRAISON GRATUITE",select:"Choisir cette offre",quantity:"Quantité",payment:"Récapitulatif — paiement à la livraison",subtotal:"Sous-total",shipping:"Frais de livraison",total:"Total à payer à la livraison",cashNote:"Payez en espèces au livreur après réception et vérification de votre commande",confirm:"Confirmer ma commande",cash:"Paiement à la livraison",fast:"Livraison rapide",call:"Confirmation téléphonique",reviewsTitle:"Avis des clients",reviewsIntro:"Partagez votre expérience avec SHOPNIVO. Votre avis sera affiché sur cet appareil.",reviewName:"Nom",reviewRating:"Votre note",reviewTextLabel:"Votre avis",reviewSubmit:"Ajouter un avis",reviewsPublished:"Avis publiés",reviewEmpty:"Aucun avis pour le moment. Soyez le premier !",reviewThanks:"Merci ! Votre avis a été ajouté sur cet appareil.",aboutTitle:"À propos — Boutique SHOPNIVO",aboutText:"SHOPNIVO est une marque dédiée à l’homme moderne. Nous sélectionnons des vêtements pour hommes de qualité, des packs d’hygiène et des produits de soin quotidien. Commandez facilement et recevez chez vous avec paiement à la livraison partout au Maroc.",about1Title:"Vêtements pour hommes",about1Text:"Des modèles élégants, confortables et soigneusement sélectionnés pour le quotidien et les occasions.",about2Title:"Packs d’hygiène personnelle",about2Text:"Des soins quotidiens et des produits d’hygiène qui apportent fraîcheur et confiance toute la journée.",about3Title:"Notre engagement",about3Text:"Des prix transparents, une confirmation téléphonique et une vérification de chaque commande avant expédition.",contact:"Contactez-nous",copyright:"Tous droits réservés © SHOPNIVO 2026",successTitle:"Merci de votre confiance envers SHOPNIVO !",successNotice:"Votre commande a été envoyée avec succès. Notre équipe vous contactera par téléphone pour la confirmer et vous informer de la date de livraison.",orderWhatsApp:"Commander via WhatsApp",trackTitle:"Suivre ma commande",trackIntro:"Saisissez votre numéro de commande ou consultez la dernière commande enregistrée sur cet appareil.",searchTrack:"Rechercher",close:"Fermer",settingsTitle:"Paramètres de la boutique",settingsText:"Les commandes sont envoyées directement à la base de données sécurisée SHOPNIVO et peuvent être suivies par l’équipe de gestion.",shippingInfo:"La livraison est gratuite pour tous les produits et toutes les offres.",nameError:"Veuillez saisir votre nom complet.",cityError:"Veuillez choisir une ville.",addressError:"Veuillez saisir votre adresse complète.",phoneError:"Saisissez un numéro marocain valide de 10 chiffres commençant par 06 ou 07.",orderSaved:"Votre commande est enregistrée sur cet appareil.",noOrder:"Aucune commande trouvée sur cet appareil avec ce numéro.",lastOrder:"Dernière commande enregistrée :",orderNo:"Commande :",buyer:"Client :",orderTotal:"Total :",offer:"Offre :",qty:"Quantité :",cityLabel:"Ville :",phoneLabel:"Téléphone :",freeShip:"Gratuit",dh:"DH",formError:"Veuillez corriger les champs requis.",readyToSend:"Prêt à être envoyé"}
+ar:{showOffers:"اختيار المنتج وعرض الاختيارات",hideOffers:"إخفاء الاختيارات",eyebrow:"تجربة تسوق سهلة وآمنة",track:"تتبع الطلب",newOrder:"طلب جديد",title:"استمارة الطلب السريع عبر الهاتف",subtitle:"أدخل معلوماتك بدقة للتوصل بطلبيتك والدفع عند الاستلام",progress:"اكتمال الاستمارة",delivery:"معلومات التوصيل والمستلم",fullname:"الاسم الكامل",city:"المدينة",chooseCity:"اختر المدينة",address:"العنوان بالتفصيل",phone:"رقم الهاتف (واتساب / اتصال)",chooseOffer:"اختيار العرض",selectOfferPlaceholder:"اختر العرض المناسب",offerOption1:"قطعة واحدة — 199 درهم",offerOption2:"قطعتان — 349 درهم",offerOption3:"3 قطع + توصيل مجاني — 449 درهم",offer1:"قطعة واحدة (عرض تجريبي)",offer2:"قطعتين (العرض الأكثر طلباً)",offer3:"3 قطع + توصيل مجاني",popular:"الأكثر طلباً",free:"توصيل مجاني",select:"اختر العرض",quantity:"الكمية",payment:"ملخص الدفع عند الاستلام",subtotal:"المجموع الجزئي",shipping:"مصاريف التوصيل",total:"المبلغ الإجمالي (الدفع عند الاستلام)",cashNote:"تؤدي المبلغ نقداً للموزع بعد استلام ومعاينة طلبيتك",confirm:"تأكيد الطلب الآن",cash:"الدفع عند الاستلام",fast:"توصيل سريع",call:"تأكيد هاتفي",reviewsTitle:"آراء الزبائن",reviewsIntro:"شاركنا تجربتك مع SHOPNIVO، وسيظهر رأيك في هذه الصفحة على هذا الجهاز.",reviewName:"الاسم",reviewRating:"تقييمك",reviewTextLabel:"رأيك",reviewSubmit:"إضافة الرأي",reviewsPublished:"آراء الزبائن المنشورة",reviewEmpty:"لا توجد آراء بعد. كن أول من يشارك رأيه!",reviewThanks:"شكراً لك! تمت إضافة رأيك على هذا الجهاز.",aboutTitle:"من نحن — متجر SHOPNIVO",aboutText:"متجر SHOPNIVO علامة تجارية موجهة خصيصاً للرجل العصري، متخصصة في انتقاء وبيع ملابس الرجال ذات الجودة العالية وباقات النظافة الشخصية والعناية اليومية، مع خدمة طلب سريعة وتوصيل حتى باب المنزل مع الدفع عند الاستلام في جميع مدن المغرب.",about1Title:"ملابس الرجال",about1Text:"تشكيلات أنيقة بقصات مريحة وخامات مختارة بعناية للاستعمال اليومي والمناسبات.",about2Title:"باقات النظافة الشخصية",about2Text:"مستحضرات عناية يومية ومنتجات نظافة متكاملة تمنح الرجل انتعاشاً وثقة طوال اليوم.",about3Title:"التزامنا نحو عملائنا",about3Text:"شفافية في الأسعار، تأكيد هاتفي مباشر، وفحص دقيق لكل طلب قبل الشحن.",notifTitle:"آخر المستجدات",notifIntro:"المنتوجات والعروض المتاحة في SHOPNIVO",notifNews:"جديد المتجر",notifNewsTitle:"ابقَ على اطلاع بكل جديد",notifNewsText:"اكتشف هنا المنتوجات والعروض المتاحة حالياً. يتم تحديث القائمة عند تغيير عروض المتجر.",notifOffers:"المنتوجات والعروض الحالية",notifShop:"اكتشف العروض واطلب الآن",contact:"اتصل بنا",copyright:"جميع الحقوق محفوظة © SHOPNIVO 2026",successTitle:"شكراً لثقتكم بـ SHOPNIVO!",successNotice:"تم إرسال طلبكم بنجاح. سيتواصل معكم فريق العمل هاتفياً لتأكيد طلبكم وإبلاغكم بموعد التوصيل.",orderWhatsApp:"اطلب عبر واتساب",trackTitle:"تتبع الطلب",trackIntro:"أدخل رقم الطلب لتتبع حالة الشحن.",trackNumberLabel:"رقم الطلب",trackHelp:"أدخل الرقم كما يظهر في رسالة تأكيد الطلب، مثال: SN-1002.",searchTrack:"تتبع الآن",close:"إغلاق",settingsTitle:"إعدادات المتجر",settingsText:"يتم إرسال الطلبات مباشرة إلى قاعدة بيانات SHOPNIVO الآمنة، ويمكن لفريق الإدارة متابعتها وتحديث حالتها.",shippingInfo:"التوصيل مجاني لجميع المنتجات والعروض.",nameError:"يرجى إدخال الاسم الكامل.",cityError:"يرجى اختيار المدينة.",addressError:"يرجى إدخال العنوان بالتفصيل.",phoneError:"أدخل رقم مغربي صحيحاً من 10 أرقام يبدأ بـ 06 أو 07.",orderSaved:"تم حفظ طلبك على هذا الجهاز.",noOrder:"لم يتم العثور على طلب بهذا الرقم على هذا الجهاز.",lastOrder:"آخر طلب محفوظ:",orderNo:"رقم الطلب:",buyer:"الزبون:",orderTotal:"الإجمالي:",offer:"العرض:",qty:"الكمية:",cityLabel:"المدينة:",phoneLabel:"الهاتف:",freeShip:"مجاني",dh:"درهم",formError:"يرجى تصحيح المعلومات المطلوبة.",readyToSend:"جاهز للإرسال"},
+fr:{showOffers:"Choisir un produit et afficher les options",hideOffers:"Masquer les options",eyebrow:"Une expérience d’achat simple et sûre",track:"Suivre ma commande",newOrder:"Nouvelle commande",title:"Formulaire de commande rapide par téléphone",subtitle:"Saisissez vos coordonnées pour recevoir votre commande et payer à la livraison",progress:"Formulaire complété",delivery:"Informations de livraison et destinataire",fullname:"Nom complet",city:"Ville",chooseCity:"Choisir une ville",address:"Adresse détaillée",phone:"Téléphone (WhatsApp / appel)",chooseOffer:"Choisir une offre",selectOfferPlaceholder:"Choisissez l’offre souhaitée",offerOption1:"1 pièce — 199 DH",offerOption2:"2 pièces — 349 DH",offerOption3:"3 pièces + livraison gratuite — 449 DH",offer1:"1 pièce (offre découverte)",offer2:"2 pièces (la plus demandée)",offer3:"3 pièces + livraison gratuite",popular:"PLUS DEMANDÉE",free:"LIVRAISON GRATUITE",select:"Choisir cette offre",quantity:"Quantité",payment:"Récapitulatif — paiement à la livraison",subtotal:"Sous-total",shipping:"Frais de livraison",total:"Total à payer à la livraison",cashNote:"Payez en espèces au livreur après réception et vérification de votre commande",confirm:"Confirmer ma commande",cash:"Paiement à la livraison",fast:"Livraison rapide",call:"Confirmation téléphonique",reviewsTitle:"Avis des clients",reviewsIntro:"Partagez votre expérience avec SHOPNIVO. Votre avis sera affiché sur cet appareil.",reviewName:"Nom",reviewRating:"Votre note",reviewTextLabel:"Votre avis",reviewSubmit:"Ajouter un avis",reviewsPublished:"Avis publiés",reviewEmpty:"Aucun avis pour le moment. Soyez le premier !",reviewThanks:"Merci ! Votre avis a été ajouté sur cet appareil.",aboutTitle:"À propos — Boutique SHOPNIVO",aboutText:"SHOPNIVO est une marque dédiée à l’homme moderne. Nous sélectionnons des vêtements pour hommes de qualité, des packs d’hygiène et des produits de soin quotidien. Commandez facilement et recevez chez vous avec paiement à la livraison partout au Maroc.",about1Title:"Vêtements pour hommes",about1Text:"Des modèles élégants, confortables et soigneusement sélectionnés pour le quotidien et les occasions.",about2Title:"Packs d’hygiène personnelle",about2Text:"Des soins quotidiens et des produits d’hygiène qui apportent fraîcheur et confiance toute la journée.",about3Title:"Notre engagement",about3Text:"Des prix transparents, une confirmation téléphonique et une vérification de chaque commande avant expédition.",notifTitle:"Actualités",notifIntro:"Produits et offres disponibles chez SHOPNIVO",notifNews:"Nouveautés",notifNewsTitle:"Restez informé des nouveautés",notifNewsText:"Retrouvez ici les produits et offres actuellement disponibles. La liste se met à jour lorsque les offres de la boutique changent.",notifOffers:"Produits et offres actuels",notifShop:"Découvrir les offres et commander",contact:"Contactez-nous",copyright:"Tous droits réservés © SHOPNIVO 2026",successTitle:"Merci de votre confiance envers SHOPNIVO !",successNotice:"Votre commande a été envoyée avec succès. Notre équipe vous contactera par téléphone pour la confirmer et vous informer de la date de livraison.",orderWhatsApp:"Commander via WhatsApp",trackTitle:"Suivre ma commande",trackIntro:"Saisissez votre numéro de commande ou consultez la dernière commande enregistrée sur cet appareil.",searchTrack:"Rechercher",close:"Fermer",settingsTitle:"Paramètres de la boutique",settingsText:"Les commandes sont envoyées directement à la base de données sécurisée SHOPNIVO et peuvent être suivies par l’équipe de gestion.",shippingInfo:"La livraison est gratuite pour tous les produits et toutes les offres.",nameError:"Veuillez saisir votre nom complet.",cityError:"Veuillez choisir une ville.",addressError:"Veuillez saisir votre adresse complète.",phoneError:"Saisissez un numéro marocain valide de 10 chiffres commençant par 06 ou 07.",orderSaved:"Votre commande est enregistrée sur cet appareil.",noOrder:"Aucune commande trouvée sur cet appareil avec ce numéro.",lastOrder:"Dernière commande enregistrée :",orderNo:"Commande :",buyer:"Client :",orderTotal:"Total :",offer:"Offre :",qty:"Quantité :",cityLabel:"Ville :",phoneLabel:"Téléphone :",freeShip:"Gratuit",dh:"DH",formError:"Veuillez corriger les champs requis.",readyToSend:"Prêt à être envoyé"}
 };
 function t(k){return translations[lang][k]||k}
 
@@ -1846,6 +1890,54 @@ button:disabled{opacity:.55;cursor:not-allowed;}
   <path d="M8.7 8.2c.18-.48.42-.5.72-.5h.48c.16 0 .34.05.46.36l.68 1.63c.08.2.05.37-.08.55l-.5.62c-.14.16-.18.32-.05.54.42.75 1.05 1.38 1.8 1.8.22.13.38.1.54-.05l.62-.5c.18-.13.35-.16.55-.08l1.63.68c.31.12.36.3.36.46v.48c0 .3-.02.54-.5.72-.48.18-1.04.27-1.62.1-1.15-.33-2.3-1.1-3.32-2.12-1.02-1.02-1.79-2.17-2.12-3.32-.17-.58-.08-1.14.1-1.62Z" fill="currentColor"/>
  </svg>
 </a>
+
+
+<script id="shopnivo-notifications-script">
+(()=>{
+ const bell=document.getElementById('snNotificationsBell');
+ const panel=document.getElementById('snNotificationsPanel');
+ const items=document.getElementById('snNotificationsItems');
+ const count=document.getElementById('snNotificationsCount');
+ if(!bell||!panel||!items)return;
+ const isFr=()=>document.documentElement.lang==='fr';
+ const tr=(ar,fr)=>isFr()?fr:ar;
+ const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function offers(){return Array.isArray(window.storeOffers)?window.storeOffers:(typeof storeOffers!=='undefined'?storeOffers:[])}
+ function render(){
+  const data=offers().filter(o=>o&&o.active!==false);
+  count.textContent=data.length?String(Math.min(data.length,9)):'•';
+  count.style.display='block';
+  items.innerHTML='';
+  if(!data.length){items.innerHTML='<div class="sn-notif-empty">'+tr('لا توجد عروض متاحة حالياً. ترقبوا جديد SHOPNIVO.','Aucune offre disponible pour le moment. Restez connectés.')+'</div>';return;}
+  data.forEach((o,i)=>{
+   const card=document.createElement('article');card.className='sn-notif-item';
+   const image=o.image_url?'<img src="'+escapeHtml(o.image_url)+'" alt="'+escapeHtml(o.name||'SHOPNIVO')+'" loading="lazy">':'<div class="sn-notif-placeholder" aria-hidden="true">✦</div>';
+   const name=escapeHtml(o.name||tr('منتوج SHOPNIVO','Produit SHOPNIVO'));
+   const price=Number(o.price);
+   const priceText=Number.isFinite(price)?price.toLocaleString(isFr()?'fr-FR':'ar-MA')+' DH':'';
+   card.innerHTML=image+'<div><strong>'+name+'</strong><small>'+priceText+' · '+tr('عرض متاح الآن','Offre disponible')+'</small></div><button type="button" data-offer-index="'+i+'">'+tr('اطلب','Choisir')+'</button>';
+   items.appendChild(card);
+  });
+ }
+ function open(){render();panel.hidden=false;bell.setAttribute('aria-expanded','true')}
+ function close(){panel.hidden=true;bell.setAttribute('aria-expanded','false')}
+ bell.addEventListener('click',()=>panel.hidden?open():close());
+ document.getElementById('snNotificationsClose')?.addEventListener('click',close);
+ document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!bell.contains(e.target))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});
+ items.addEventListener('click',e=>{
+  const button=e.target.closest('[data-offer-index]');if(!button)return;
+  const idx=Number(button.dataset.offerIndex);
+  const select=document.getElementById('offerSelect');
+  if(select&&select.options[idx+1]){select.value=String(idx);select.dispatchEvent(new Event('change',{bubbles:true}));}
+  close();document.getElementById('orderForm')?.scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ document.getElementById('snNotificationsShop')?.addEventListener('click',()=>{close();document.getElementById('orderForm')?.scrollIntoView({behavior:'smooth',block:'start'})});
+ const observer=new MutationObserver(render);observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ render();
+ window.snRenderNotifications=render;
+})();
+</script>
 
 </body>
 </html>
