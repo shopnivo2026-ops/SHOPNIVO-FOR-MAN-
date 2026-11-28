@@ -1824,15 +1824,15 @@ button:disabled{opacity:.55;cursor:not-allowed;}
 
 
 <style id="shopnivo-image-wallpaper-style">
-body:before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;opacity:.58!important;transform:none!important;background-color:#fff!important;background-repeat:repeat!important;background-position:center top!important;background-size:560px 560px!important}
+body:before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;opacity:.58!important;transform:none!important;background-color:#fff!important;background-repeat:repeat!important;background-position:center top!important;background-size:560px 840px!important}
 header{background:rgba(255,255,255,.91)!important}
 .panel{background:rgba(255,255,255,.93)!important}
-@media(max-width:600px){body:before{background-size:390px 390px!important;opacity:.52!important}}
+@media(max-width:600px){body:before{background-size:390px 585px!important;opacity:.52!important}}
 </style>
 <script id="shopnivo-load-image-wallpaper">
 (async()=>{
  try{
-  const response=await fetch('/shopnivo-background.webp.b64?v=1',{cache:'force-cache'});
+  const response=await fetch('/shopnivo-background.webp.b64?v=2',{cache:'force-cache'});
   if(!response.ok)throw new Error('Wallpaper asset unavailable');
   const encoded=(await response.text()).trim();
   if(!encoded.startsWith('UklGR'))throw new Error('Invalid wallpaper image data');
